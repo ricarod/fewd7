@@ -236,3 +236,24 @@ const mobileChart = new Chart(mobileCanvas, {
     maintainAspectRatio: false,
   },
 });
+
+// ===================================
+// Message User Functionality
+// ===================================
+const userField = document.getElementById("userField");
+const messageField = document.getElementById("messageField");
+const sendButton = document.getElementById("send");
+
+sendButton.addEventListener("click", (e) => {
+  e.preventDefault();
+
+  // Validate form fields
+  if (userField.value === "" || messageField.value === "") {
+    alert("Please fill out both fields before sending.");
+  } else {
+    alert(`Message successfully sent to: ${userField.value}`);
+    // Clear form fields
+    userField.value = "";
+    messageField.value = "";
+  }
+});
